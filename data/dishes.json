@@ -1,0 +1,34 @@
+[
+  {
+    "id": "dish-1",
+    "restaurantId": "1",
+    "name": "Tagliatelle ao Ragù",
+    "category": "Pasta",
+    "price": 54.0,
+    "available": true
+  },
+  {
+    "id": "dish-2",
+    "restaurantId": "1",
+    "name": "Tiramisù Clássico",
+    "category": "Desserts",
+    "price": 26.5,
+    "available": true
+  },
+  {
+    "id": "dish-3",
+    "restaurantId": "2",
+    "name": "Ancho na Brasa",
+    "category": "Steaks",
+    "price": 89.0,
+    "available": true
+  },
+  {
+    "id": "dish-4",
+    "restaurantId": "3",
+    "name": "Combinado Sakura (20 peças)",
+    "category": "Sushi",
+    "price": 95.0,
+    "available": true
+  }
+]
