@@ -9,7 +9,7 @@ const app = express()
 app.use(express.json())
 
 app.get('/api/v1/restaurants', async (req, res) => {
-  res.status(200).send(await getRestaurants())
+  res.status(200).json(await getRestaurants())
 })
 
 app.post('/api/v1/restaurants', (req, res) => {

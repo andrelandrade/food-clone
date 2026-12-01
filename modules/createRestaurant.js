@@ -4,7 +4,7 @@ const getRestaurants = require('./getRestaurants')
 const readData = require('./readData')
 
 async function saveRestaurant(data) {
-  const restaurants = JSON.parse(await getRestaurants())
+  const restaurants = await getRestaurants()
   const restaurant = {
     id: restaurants[restaurants.length - 1].id + 1,
     ...data,
