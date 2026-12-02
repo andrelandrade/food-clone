@@ -1,49 +1,18 @@
-const fs = require('fs')
-
-const getRestaurants = require('./getRestaurants')
-const readData = require('./readData')
+const repository = require('./repository')
 
 async function saveRestaurant(data) {
-  const restaurants = await getRestaurants()
-  const restaurant = {
-    id: restaurants[restaurants.length - 1].id + 1,
-    ...data,
-  }
-
-  restaurants.push(restaurant)
-
-  fs.writeFile(
-    `${__dirname}/../data/restaurants.json`,
-    JSON.stringify(restaurants),
-    (err) => {
-      if (err) console.log(err)
-    },
-  )
-
-  return restaurant.id
+  return await repository.save('restaurants', data)
 }
 
-async function saveDishes(id, data) {
-  const dataDishes = await readData('data/dishes.json')
-  let lastId = dataDishes[dataDishes.length - 1].id
-
-  const newDishes = data.map((d) => {
-    return {
-      id: ++lastId,
-      restaurantId: id,
+async function saveDishes(restaurantId, data) {
+  for (const d of data) {
+    const dish = {
+      restaurantId: restaurantId,
       ...d,
     }
-  })
 
-  const dishes = [...dataDishes, ...newDishes]
-
-  fs.writeFile(
-    `${__dirname}/../data/dishes.json`,
-    JSON.stringify(dishes),
-    (err) => {
-      if (err) console.log(err)
-    },
-  )
+    await repository.save('dishes', dish)
+  }
 }
 
 module.exports = async (body) => {
